@@ -5,679 +5,785 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kinnari Sharma — Lead Backend Engineer</title>
 <meta name="description" content="Kinnari Sharma is a Lead Backend Engineer with 9 years of experience building scalable Ruby on Rails platforms — from founding engineer to Head of Technology, now architecting investigative intelligence systems at Davidhorn.">
+<link rel="canonical" href="https://kasak-sh.github.io/">
 <meta property="og:title" content="Kinnari Sharma — Lead Backend Engineer">
-<meta property="og:description" content="9 years of experience building scalable backend platforms. Ruby on Rails specialist. Pune, India · Oslo, Norway.">
+<meta property="og:description" content="Backend systems that scale. 9 years of experience, Ruby on Rails specialist. Pune, India · Oslo, Norway.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0E14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%2356D364'%3Ek_%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://kasak-sh.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2334D399'%3Eks%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0A0E14;
-    --panel: #10161E;
-    --panel-2: #141C26;
-    --border: #1F2A38;
-    --border-bright: #2E3F52;
-    --text: #C7D0D9;
-    --bright: #EAF0F6;
-    --muted: #7D8896;
-    --green: #56D364;
-    --green-dim: rgba(86, 211, 100, 0.12);
-    --cyan: #58C6E0;
-    --amber: #E3B341;
-    --red: #F47067;
-    --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
-    --sans: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+    --bg: #06070A;
+    --bg-raise: #0B0D13;
+    --card: rgba(255, 255, 255, 0.028);
+    --card-hover: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-soft: rgba(255, 255, 255, 0.06);
+    --text: #AEB6C2;
+    --bright: #F1F4F8;
+    --muted: #737C88;
+    --accent: #34D399;
+    --accent-2: #22D3EE;
+    --accent-dim: rgba(52, 211, 153, 0.12);
+    --display: "Sora", "Helvetica Neue", sans-serif;
+    --body: "Manrope", "Helvetica Neue", sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", monospace;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  ::selection { background: var(--green); color: #04120a; }
+  ::selection { background: var(--accent); color: #03130C; }
 
   html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.7;
+    font-family: var(--body);
+    font-size: 1.03rem;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
+  p, li, h1, h2, h3 { overflow-wrap: break-word; }
 
-  /* faint grid backdrop */
-  body::before {
-    content: "";
+  /* ambient glow */
+  .aurora {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background-image:
-      linear-gradient(rgba(125, 136, 150, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(125, 136, 150, 0.045) 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 55% 40% at 78% -5%, rgba(34, 211, 238, 0.07), transparent 65%),
+      radial-gradient(ellipse 50% 38% at 12% 8%, rgba(52, 211, 153, 0.06), transparent 65%);
   }
 
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 0 clamp(1.1rem, 4.5vw, 2.5rem);
-    position: relative;
-  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2.75rem); position: relative; z-index: 1; }
 
-  a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--bright); }
 
-  .mono { font-family: var(--mono); }
-  .muted { color: var(--muted); }
+  section { scroll-margin-top: 92px; }
 
-  /* ---------- terminal chrome bar ---------- */
-  .chrome {
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h2.section-title {
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 600;
+    color: var(--bright);
+    letter-spacing: -0.02em;
+    margin-top: 0.5rem;
+  }
+  .section-head { margin-bottom: clamp(2rem, 4.5vw, 3.2rem); }
+  .section-head .lede { max-width: 58ch; margin-top: 0.8rem; color: var(--muted); }
+
+  /* ================= header ================= */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.scrolled {
+    background: rgba(6, 7, 10, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--border-soft);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1rem clamp(1.25rem, 5vw, 2.75rem);
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
+    gap: 1.5rem;
   }
-  .chrome .dots { display: inline-flex; gap: 0.4rem; margin-right: 0.4rem; }
-  .chrome .dots i { width: 11px; height: 11px; border-radius: 50%; }
-  .chrome .dots i:nth-child(1) { background: var(--red); }
-  .chrome .dots i:nth-child(2) { background: var(--amber); }
-  .chrome .dots i:nth-child(3) { background: var(--green); }
-  .chrome .path { color: var(--text); }
-  .chrome .right { margin-left: auto; }
-
-  /* ---------- hero ---------- */
-  .hero { padding: clamp(2.6rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem); }
-
-  .prompt-line {
-    font-family: var(--mono);
+  .logo {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--bright);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .site-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.9rem); }
+  .site-nav a {
     font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.2s ease;
   }
-  .prompt-line .p { color: var(--green); font-weight: 700; }
+  .site-nav a:hover { color: var(--bright); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #04130D;
+    background: linear-gradient(100deg, var(--accent), #4AE3B0);
+    border-radius: 999px;
+    padding: 0.55rem 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(52, 211, 153, 0.25); color: #04130D; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--bright);
+    border: 1px solid var(--border);
+  }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; }
 
+  @media (max-width: 720px) {
+    .site-nav a.nav-link { display: none; }
+  }
+
+  /* ================= hero ================= */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5.5rem;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
   .hero h1 {
-    font-family: var(--mono);
-    font-weight: 800;
-    font-size: clamp(2.1rem, 7.5vw, 4.3rem);
-    line-height: 1.05;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.06;
     letter-spacing: -0.03em;
     color: var(--bright);
+    margin-top: 1.1rem;
   }
-  .hero h1 .cursor {
-    display: inline-block;
-    width: 0.55em;
-    height: 1em;
-    background: var(--green);
-    vertical-align: text-bottom;
-    margin-left: 0.12em;
-    animation: blink 1.1s steps(1) infinite;
+  .hero h1 .grad {
+    background: linear-gradient(96deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .hero .role {
-    font-family: var(--mono);
-    font-size: clamp(0.95rem, 2.4vw, 1.2rem);
-    margin-top: 1rem;
-    color: var(--green);
-  }
-  .hero .role .comment { color: var(--muted); }
-
-  .hero .summary {
-    max-width: 66ch;
-    margin-top: 1.5rem;
-    font-size: clamp(1rem, 1.5vw, 1.1rem);
+  .hero .tagline {
+    margin-top: 1.4rem;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
     color: var(--text);
+    max-width: 52ch;
   }
-  .hero .summary strong { color: var(--bright); font-weight: 600; }
-  .hero .summary .num { color: var(--green); font-weight: 600; }
+  .hero .tagline strong { color: var(--bright); font-weight: 600; }
 
-  .contact-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
-  .contact-row a {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    text-decoration: none;
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 2.4rem; }
+
+  .socials { display: inline-flex; gap: 0.6rem; }
+  .socials a {
+    width: 42px; height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
     color: var(--text);
-    border: 1px solid var(--border-bright);
-    border-radius: 6px;
-    padding: 0.55rem 1.05rem;
-    background: var(--panel);
-    transition: all 0.16s ease;
+    transition: all 0.2s ease;
   }
-  .contact-row a:hover {
-    border-color: var(--green);
-    color: var(--green);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 18px rgba(86, 211, 100, 0.12);
-  }
-  .contact-row a.primary { background: var(--green); border-color: var(--green); color: #04120A; font-weight: 700; }
-  .contact-row a.primary:hover { background: #6ee27b; color: #04120A; }
+  .socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .socials svg { width: 18px; height: 18px; fill: currentColor; }
 
-  /* ---------- stats ---------- */
+  /* hero side card */
+  .id-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.7rem 1.8rem;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  }
+  .id-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(52,211,153,0.5), transparent 35%, transparent 70%, rgba(34,211,238,0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .id-card dl { display: grid; gap: 1.05rem; }
+  .id-card dt {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .id-card dd { color: var(--bright); font-weight: 600; font-size: 0.98rem; margin-top: 0.1rem; }
+  .id-card dd .ok { color: var(--accent); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 1.4rem;
+    animation: floaty 2.4s ease-in-out infinite;
+  }
+  @keyframes floaty { 50% { transform: translate(-50%, 8px); } }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .id-card { max-width: 420px; }
+    .hero { min-height: auto; padding-top: 7rem; padding-bottom: 4rem; }
+    .scroll-hint { display: none; }
+  }
+
+  /* ================= stats strip ================= */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.8rem;
-    margin-top: 0.5rem;
-  }
-  .stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.1rem 1.2rem;
-    position: relative;
+    gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
     overflow: hidden;
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
   }
-  .stat::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--green), transparent 70%);
-    opacity: 0.7;
-  }
+  .stat { background: var(--bg-raise); padding: 1.5rem 1.4rem; }
   .stat .num {
-    font-family: var(--mono);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    color: var(--green);
-    line-height: 1.15;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--bright);
+    letter-spacing: -0.02em;
   }
-  .stat .label {
+  .stat .num em { font-style: normal; color: var(--accent); }
+  .stat .label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+  @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  /* ================= sections spacing ================= */
+  .block { padding-top: clamp(5rem, 11vw, 8rem); }
+
+  /* ================= about ================= */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .about-grid p + p { margin-top: 1.1rem; }
+  .about-grid strong { color: var(--bright); font-weight: 600; }
+  .now-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    height: fit-content;
+  }
+  .now-card h3 {
     font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 0.3rem;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+  }
+  .now-card ul { list-style: none; display: grid; gap: 0.65rem; }
+  .now-card li { font-size: 0.93rem; padding-left: 1.15rem; position: relative; }
+  .now-card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* ================= experience ================= */
+  .xp { display: grid; gap: 0.9rem; }
+  .xp-item {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 1.5rem;
+    padding: 1.6rem 1.7rem;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .xp-item:hover { background: var(--card-hover); border-color: var(--border); transform: translateY(-2px); }
+  .xp-when { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); padding-top: 0.35rem; }
+  .xp-when .now { color: var(--accent); }
+  .xp-body h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: var(--bright); letter-spacing: -0.01em; }
+  .xp-body h3 .co { color: var(--accent); }
+  .xp-body .role-sum { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
+  .xp-body ul { list-style: none; margin-top: 0.85rem; display: grid; gap: 0.5rem; }
+  .xp-body li { font-size: 0.96rem; padding-left: 1.2rem; position: relative; }
+  .xp-body li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); opacity: 0.75; }
+  .xp-body li strong { color: var(--bright); font-weight: 600; }
+  @media (max-width: 720px) {
+    .xp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .xp-when { padding-top: 0; }
   }
 
-  /* ---------- sections ---------- */
-  section { padding-top: clamp(3rem, 7vw, 4.8rem); }
-
-  h2.cmd {
-    font-family: var(--mono);
-    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-    font-weight: 700;
-    color: var(--bright);
-    letter-spacing: -0.01em;
-  }
-  h2.cmd .p { color: var(--green); margin-right: 0.5em; }
-  h2.cmd + .sub {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.25rem;
-  }
-  .section-rule { border: none; border-top: 1px dashed var(--border-bright); margin: 1.6rem 0 0; }
-
-  /* ---------- experience ---------- */
-  .timeline { margin-top: 2rem; position: relative; padding-left: 1.4rem; }
-  .timeline::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 6px; bottom: 6px;
-    width: 1px;
-    background: linear-gradient(var(--border-bright), var(--border) 80%, transparent);
-  }
-
-  .job { position: relative; padding-bottom: 2.6rem; }
-  .job:last-child { padding-bottom: 0.5rem; }
-  .job::before {
-    content: "";
-    position: absolute;
-    left: calc(-1.4rem - 4.5px);
-    top: 9px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--green);
-  }
-  .job.past::before { border-color: var(--border-bright); }
-
-  .job-head {
+  /* ================= work / projects ================= */
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 1.7rem 1.7rem 1.5rem;
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.4rem 1rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .job-head h3 {
+  .work-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(52, 211, 153, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .work-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .work-top svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.6; }
+  .work-top .where { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .work-card h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 600; color: var(--bright); letter-spacing: -0.01em; }
+  .work-card .desc { font-size: 0.95rem; color: var(--text); margin-top: 0.6rem; flex-grow: 1; }
+  .work-card .impact { margin-top: 0.9rem; font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+  .work-card .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+  .work-card .stack span {
     font-family: var(--mono);
-    font-weight: 700;
-    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    font-size: 0.7rem;
+    color: var(--muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+  }
+  @media (max-width: 780px) { .work-grid { grid-template-columns: 1fr; } }
+
+  /* ================= skills ================= */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+  }
+  .skill-card h3 {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--bright);
-    letter-spacing: -0.01em;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
   }
-  .job-head h3 .at { color: var(--muted); font-weight: 400; }
-  .job-head h3 .co { color: var(--cyan); }
-  .job-head .dates {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--muted);
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.15rem 0.55rem;
-    white-space: nowrap;
-  }
-  .job-head .dates.current { color: var(--green); border-color: rgba(86, 211, 100, 0.4); }
-
-  .job .blurb { color: var(--muted); margin-top: 0.55rem; max-width: 70ch; font-size: 0.97rem; }
-
-  .job ul { list-style: none; margin-top: 0.9rem; max-width: 72ch; }
-  .job li {
-    padding-left: 1.3rem;
-    position: relative;
-    margin-bottom: 0.6rem;
-    font-size: 0.97rem;
-  }
-  .job li::before {
-    content: ">";
-    position: absolute;
-    left: 0;
-    color: var(--green);
-    font-family: var(--mono);
-    font-weight: 700;
-  }
-  .job li strong { color: var(--bright); font-weight: 600; }
-  .job li .num { color: var(--green); font-weight: 600; }
-
-  .project {
-    margin-top: 1.3rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--amber);
-    border-radius: 0 8px 8px 0;
-    padding: 1.1rem 1.3rem;
-    max-width: 72ch;
-  }
-  .project .pname {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--amber);
-    margin-bottom: 0.35rem;
-  }
-  .project .pdesc { color: var(--muted); font-size: 0.93rem; }
-  .project ul { margin-top: 0.7rem; }
-  .project li { font-size: 0.94rem; }
-  .project .ptech {
-    margin-top: 0.8rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-  }
-  .project .ptech span { color: var(--cyan); }
-
-  /* ---------- skills ---------- */
-  .skills-block {
-    margin-top: 1.8rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .skills-block .file-head {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--muted);
-    padding: 0.6rem 1.2rem;
-    border-bottom: 1px solid var(--border);
-    background: var(--panel-2);
-  }
-  .skills-body { padding: 1.3rem 1.2rem 1.5rem; display: grid; gap: 1.2rem; }
-  .skill-row { display: grid; grid-template-columns: 170px 1fr; gap: 0.6rem 1rem; align-items: start; }
-  .skill-row .key {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    color: var(--cyan);
-    padding-top: 0.28rem;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tag {
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    padding: 0.28rem 0.65rem;
-    border: 1px solid var(--border-bright);
-    border-radius: 4px;
-    background: var(--panel-2);
+  .skill-card h3::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(52, 211, 153, 0.7); }
+  .skill-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .skill-card li {
+    font-size: 0.85rem;
     color: var(--text);
-    transition: all 0.15s ease;
-    cursor: default;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .tag:hover { border-color: var(--green); color: var(--green); }
-  .tag.hot {
-    border-color: rgba(86, 211, 100, 0.5);
-    color: var(--green);
-    background: var(--green-dim);
-    font-weight: 500;
-  }
+  .skill-card li:hover { color: var(--accent); border-color: rgba(52, 211, 153, 0.4); }
+  .skill-card li.lead { color: var(--accent); border-color: rgba(52, 211, 153, 0.4); background: var(--accent-dim); font-weight: 600; }
+  @media (max-width: 860px) { .skills-grid { grid-template-columns: 1fr; } }
 
-  /* ---------- education ---------- */
-  .edu-card {
-    margin-top: 1.8rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.4rem 1.5rem;
-    max-width: 72ch;
+  /* ================= contact ================= */
+  .contact {
+    text-align: center;
+    padding: clamp(5rem, 11vw, 8rem) 0 clamp(4rem, 9vw, 6rem);
   }
-  .edu-card h3 { font-family: var(--mono); font-size: 1.05rem; color: var(--bright); font-weight: 700; }
-  .edu-card p { color: var(--muted); margin-top: 0.3rem; font-size: 0.95rem; }
-  .edu-card .gpa { color: var(--green); font-family: var(--mono); font-weight: 600; }
-  .langs { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .contact h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--bright);
+    margin-top: 0.6rem;
+  }
+  .contact h2 .grad {
+    background: linear-gradient(96deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .contact p { max-width: 46ch; margin: 1.1rem auto 0; color: var(--muted); }
+  .contact .actions { margin-top: 2.2rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem; }
 
-  /* ---------- footer ---------- */
-  footer {
-    margin-top: clamp(3.5rem, 8vw, 5.5rem);
-    border-top: 1px solid var(--border);
-    padding: 2.2rem 0 3rem;
-  }
-  footer .cta-line { font-family: var(--mono); font-size: clamp(0.95rem, 2.4vw, 1.15rem); }
-  footer .cta-line .p { color: var(--green); font-weight: 700; }
-  footer .cta-line a { color: var(--green); }
-  .foot-meta {
+  /* ================= footer ================= */
+  .site-footer { border-top: 1px solid var(--border-soft); padding: 2rem 0 2.4rem; }
+  .footer-inner {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-top: 1.4rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--muted);
+    gap: 1rem 2rem;
   }
-
-  /* ---------- load animation ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    .rise { opacity: 0; transform: translateY(12px); animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .rise.d1 { animation-delay: 0.07s; }
-    .rise.d2 { animation-delay: 0.16s; }
-    .rise.d3 { animation-delay: 0.26s; }
-    .rise.d4 { animation-delay: 0.38s; }
-    @keyframes rise { to { opacity: 1; transform: none; } }
+  .footer-inner .copy { font-size: 0.85rem; color: var(--muted); }
+  .footer-inner .copy a { color: var(--text); }
+  .footer-inner .copy a:hover { color: var(--accent); }
+  .footer-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+  .to-top {
+    width: 40px; height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+    transition: all 0.2s ease;
+    font-size: 1rem;
   }
+  .to-top:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 800px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .skill-row { grid-template-columns: 1fr; }
-    .skill-row .key { padding-top: 0; }
+  /* ================= scroll reveal ================= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal.dl-1 { transition-delay: 0.08s; }
+  .reveal.dl-2 { transition-delay: 0.16s; }
+  .reveal.dl-3 { transition-delay: 0.24s; }
+  .reveal.dl-4 { transition-delay: 0.32s; }
 
-  /* ---------- print: flip to light ---------- */
-  @media print {
-    :root {
-      --bg: #ffffff; --panel: #ffffff; --panel-2: #f4f4f4;
-      --border: #cccccc; --border-bright: #aaaaaa;
-      --text: #222222; --bright: #000000; --muted: #555555;
-      --green: #0a7a2f; --cyan: #0a5f7a; --amber: #8a6206;
-    }
-    body::before { display: none; }
-    .hero h1 .cursor { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .scroll-hint { animation: none; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="aurora"></div>
 
-  <div class="chrome rise">
-    <span class="dots"><i></i><i></i><i></i></span>
-    <span>kinnari@portfolio: <span class="path">~/lead-backend-engineer</span></span>
-    <span class="right">pune.in · oslo.no</span>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="logo" href="#top">kinnari<span>.</span>sharma</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="btn" href="mailto:kasaksharma15@gmail.com">Get in touch</a>
+    </nav>
   </div>
+</header>
 
-  <header class="hero">
-    <p class="prompt-line rise d1"><span class="p">$</span> whoami</p>
-    <h1 class="rise d1">Kinnari Sharma<span class="cursor"></span></h1>
-    <p class="role rise d2">Lead Backend Engineer <span class="comment">// Ruby on Rails specialist · 9 yrs</span></p>
-    <p class="summary rise d3">
-      Full-stack engineer with <span class="num">9 years of experience</span> building scalable,
-      high-performance applications — <span class="num">7+ years</span> deep in Ruby on Rails.
-      I progressed from founding engineer to <strong>Head of Technology</strong> at Naardic, building an
-      online training platform from scratch and scaling it to <span class="num">5,000+ users</span> and
-      <span class="num">1M+ completed training sessions</span>. Today I'm Lead Backend Engineer at
-      <strong>Davidhorn</strong>, an international product company, architecting digital solutions for
-      investigative intelligence and evidence management.
-    </p>
-    <div class="contact-row rise d4">
-      <a class="primary" href="mailto:kasaksharma15@gmail.com">./email --send</a>
-      <a href="https://www.linkedin.com/in/kinnari-sharma/" target="_blank" rel="noopener">./linkedin</a>
-      <a href="Kinnari_Sharma_Resume.pdf" download>resume.pdf ⇩</a>
+<main class="wrap">
+
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow reveal visible">Lead Backend Engineer · Davidhorn</p>
+        <h1 class="reveal visible">Building backend<br>systems that <span class="grad">scale</span>.</h1>
+        <p class="tagline reveal visible dl-1">
+          I'm <strong>Kinnari Sharma</strong> — nine years of engineering scalable, high-performance
+          platforms, from first commit to a million user sessions. Ruby on Rails specialist with a
+          track record of leading teams, architecture, and products.
+        </p>
+        <div class="hero-actions reveal visible dl-2">
+          <a class="btn" href="mailto:kasaksharma15@gmail.com">Get in touch</a>
+          <a class="btn ghost" href="Kinnari_Sharma_Resume.pdf" download>Download résumé</a>
+          <div class="socials">
+            <a href="https://github.com/kasak-sh" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/kinnari-sharma/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+            </a>
+            <a href="mailto:kasaksharma15@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11Zm2.6-.5 6.83 5.47c.34.27.8.27 1.14 0L19.4 6H4.6Zm15.4 1.8-6.18 4.95a2.9 2.9 0 0 1-3.64 0L4 7.8v9.7c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.8Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="id-card reveal visible dl-3" aria-label="Quick facts">
+        <dl>
+          <div><dt>Currently</dt><dd>Lead Backend Engineer <span class="ok">@ Davidhorn</span></dd></div>
+          <div><dt>Experience</dt><dd>9 years · 7+ in Ruby on Rails</dd></div>
+          <div><dt>Based in</dt><dd>Pune, India · on-site in Oslo, Norway</dd></div>
+          <div><dt>Focus</dt><dd>Scalable architecture · Microservices · SaaS</dd></div>
+        </dl>
+      </aside>
     </div>
-  </header>
+    <span class="scroll-hint" aria-hidden="true">↓</span>
+  </section>
 
-  <div class="stats rise d4">
-    <div class="stat"><div class="num">9+</div><div class="label">years experience</div></div>
-    <div class="stat"><div class="num">1M+</div><div class="label">sessions on a platform I built</div></div>
-    <div class="stat"><div class="num">5,000+</div><div class="label">users scaled from zero</div></div>
-    <div class="stat"><div class="num">~100</div><div class="label">legacy endpoints RESTified</div></div>
-  </div>
-
-  <section id="experience">
-    <h2 class="cmd"><span class="p">$</span>git log --experience</h2>
-    <p class="sub"># 5 companies · 2017 — present · newest first</p>
-    <hr class="section-rule">
-
-    <div class="timeline">
-
-      <article class="job">
-        <div class="job-head">
-          <h3>Lead Backend Engineer <span class="at">@</span> <span class="co">Davidhorn</span></h3>
-          <span class="dates current">Dec 2025 — present</span>
-        </div>
-        <p class="blurb">
-          Backend architecture and product development for investigative intelligence and digital
-          evidence management at an international product company.
+  <!-- ================= about ================= -->
+  <section id="about" class="block">
+    <div class="section-head reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">From founding engineer to leading platforms</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal dl-1">
+        <p>
+          I've spent nine years building products end to end — most of them in <strong>Ruby on
+          Rails</strong>, all of them with an eye on scale. At Naardic, a Norwegian online training
+          platform, I was the founding engineer: I designed the architecture, wrote the first commit,
+          and grew the platform to <strong>5,000+ users and over a million completed training
+          sessions</strong>, eventually becoming <strong>Head of Technology</strong> after the company's
+          demerger.
         </p>
+        <p>
+          Today I'm <strong>Lead Backend Engineer at Davidhorn</strong>, an international product company
+          building investigative intelligence and digital evidence management solutions. I shape the
+          architecture of Capture 2.0 — an end-to-end investigative platform — and lead the
+          decomposition of a large PHP monolith into maintainable microservices.
+        </p>
+        <p>
+          I care about systems that stay fast and teams that ship: clean service boundaries, honest
+          APIs, containerized dev environments, and pragmatic adoption of AI-assisted development.
+        </p>
+      </div>
+      <div class="now-card reveal dl-2">
+        <h3>What I'm doing now</h3>
         <ul>
-          <li>Shape product development and system architecture for <strong>Capture 2.0</strong> — an end-to-end investigative platform with live translation, transcription, recording, conferencing, and integrated web-based evidence management.</li>
-          <li>Lead the decomposition of a <strong>large PHP monolith into microservices</strong>, including extracting authentication into a standalone <strong>SSO service on Keycloak</strong> for secure, centralized auth across the platform.</li>
-          <li>RESTified <span class="num">~100 legacy RPC-style endpoints</span> into consistent, resource-oriented services and introduced <strong>Swagger/OpenAPI</strong> documentation for internal and external consumers.</li>
-          <li>Containerized dev environments with <strong>Docker + Devcontainers</strong>, standardizing local setup and accelerating onboarding across the engineering team.</li>
-          <li>Adopted <strong>Claude Code</strong> for AI-assisted development — faster refactoring, code reviews, and the monolith-to-microservices migration.</li>
-          <li>Represent the company at seminars and client events in <strong>Oslo and Manchester</strong>, delivering product demos and solution presentations.</li>
+          <li>Architecting Capture 2.0 at Davidhorn</li>
+          <li>Splitting a PHP monolith into microservices</li>
+          <li>Centralizing auth on a Keycloak SSO service</li>
+          <li>Championing AI-assisted development with Claude Code</li>
+          <li>Presenting at client events in Oslo &amp; Manchester</li>
         </ul>
-      </article>
+      </div>
+    </div>
 
-      <article class="job past">
-        <div class="job-head">
-          <h3>Head of Technology <span class="at">@</span> <span class="co">Naardic</span></h3>
-          <span class="dates">Jan 2025 — Nov 2025</span>
-        </div>
-        <p class="blurb">
-          Led technology strategy and engineering operations after Naardic's demerger into an
-          independent company.
-        </p>
-        <ul>
-          <li>Established <strong>IT infrastructure from scratch</strong> — Jira, Bitbucket, and third-party tooling — for team productivity and operational scalability.</li>
-          <li>Mentored and guided a <span class="num">7-person</span> technical team while staying hands-on in the architecture and codebase.</li>
-          <li>Integrated a new <strong>CMS with HubSpot</strong>, optimizing marketing workflows and content delivery.</li>
-          <li>Spearheaded strategic initiatives aligning technology development with business goals — scalability and user experience first.</li>
-          <li>Oversaw ongoing development and maintenance of the Naardic platform through the company transition.</li>
-        </ul>
-      </article>
-
-      <article class="job past">
-        <div class="job-head">
-          <h3>Senior Software Engineer <span class="at">@</span> <span class="co">Agilis AS</span></h3>
-          <span class="dates">Sep 2020 — Dec 2024</span>
-        </div>
-
-        <div class="project">
-          <div class="pname"># project: naardic</div>
-          <p class="pdesc">Norway-based online gym training platform — virtual training sessions, personalized workout plans, community support.</p>
-          <ul>
-            <li><strong>Built the platform from scratch</strong> and led it from conception to launch — <span class="num">5,000+ users</span>, <span class="num">1,050,000+ completed training sessions</span>.</li>
-            <li>Designed and shipped core features: <strong>authentication, workout tracking, live virtual training</strong>, and third-party payment integrations.</li>
-            <li>Developed a <strong>business intelligence module</strong> turning user data into actionable insights for decision-making.</li>
-            <li>Shipped social features — <strong>group workouts, friends, leaderboards</strong> — that drove community engagement and motivation.</li>
-            <li>Applied <strong>SEO</strong> best practices to improve search rankings and grow organic traffic.</li>
-          </ul>
-          <p class="ptech">stack: <span>Ruby on Rails · Postgres · AWS · Agile · Leadership</span></p>
-        </div>
-
-        <div class="project">
-          <div class="pname"># project: brenden &amp; co.</div>
-          <p class="pdesc">Fourth-generation scaffolding-industry company — construction-sector SaaS.</p>
-          <ul>
-            <li>Re-architected the application's heaviest page (Schedule), overhauling UX and deferring non-essential data loading — <span class="num">load time cut from minutes to &lt;1 second</span>.</li>
-            <li>Converted the single-client application into a <strong>multi-tenant SaaS platform</strong> with strict data isolation — new clients onboard directly through the UI.</li>
-            <li>Implemented key features streamlining operations and project management for the client's day-to-day work.</li>
-          </ul>
-          <p class="ptech">stack: <span>Ruby on Rails · Postgres · AWS · Agile</span></p>
-        </div>
-      </article>
-
-      <article class="job past">
-        <div class="job-head">
-          <h3>Full Stack Developer <span class="at">@</span> <span class="co">Kreeti Technologies</span></h3>
-          <span class="dates">Oct 2018 — Sep 2020</span>
-        </div>
-        <p class="blurb">
-          Ruby on Rails developer across the full stack on several client projects — the foundation for
-          later platform-ownership roles.
-        </p>
-
-        <div class="project">
-          <div class="pname"># project: braingenie</div>
-          <p class="pdesc">Online educational platform helping students improve math skills through interactive practice and personalized learning.</p>
-          <ul>
-            <li>Designed and implemented new features improving <strong>user engagement</strong> and the learning experience.</li>
-            <li>Developed and integrated <strong>robust encryption</strong> to protect user data — privacy-regulation compliance and user trust.</li>
-            <li>Led application <strong>upgrade efforts</strong>, adopting current technologies and best practices for performance.</li>
-          </ul>
-          <p class="ptech">stack: <span>Ruby on Rails · Redis · Agile</span></p>
-        </div>
-
-        <div class="project">
-          <div class="pname"># project: faburica</div>
-          <p class="pdesc">E-commerce platform for customizable wall murals.</p>
-          <ul>
-            <li><strong>Initiated the architectural design</strong> and built the platform end-to-end within a demanding timeline.</li>
-            <li>Implemented server-side <strong>image manipulation with ImageMagick</strong> for mural customization.</li>
-          </ul>
-          <p class="ptech">stack: <span>Ruby on Rails · Postgres · image processing</span></p>
-        </div>
-
-        <div class="project">
-          <div class="pname"># project: smart recruit</div>
-          <p class="pdesc">Internal platform running placement drives — candidate onboarding, coding and technical tests.</p>
-          <ul>
-            <li>Built a questionnaire platform engineered for <strong>high-traffic spikes</strong> during placement drives.</li>
-            <li>Built the <strong>authorization system</strong> with role-based access control across the platform.</li>
-          </ul>
-          <p class="ptech">stack: <span>Ruby on Rails · MySQL</span></p>
-        </div>
-      </article>
-
-      <article class="job past">
-        <div class="job-head">
-          <h3>Software Engineer <span class="at">@</span> <span class="co">Onclave Systems</span></h3>
-          <span class="dates">Sep 2017 — Oct 2018</span>
-        </div>
-        <p class="blurb">
-          Began career in PHP-based web development — strong fundamentals in backend engineering and web
-          application architecture.
-        </p>
-      </article>
-
+    <div class="stats">
+      <div class="stat reveal"><div class="num">9<em>+</em></div><div class="label">years of experience</div></div>
+      <div class="stat reveal dl-1"><div class="num">1M<em>+</em></div><div class="label">sessions on a platform I built</div></div>
+      <div class="stat reveal dl-2"><div class="num">5,000<em>+</em></div><div class="label">users scaled from zero</div></div>
+      <div class="stat reveal dl-3"><div class="num"><em>~</em>100</div><div class="label">legacy endpoints RESTified</div></div>
     </div>
   </section>
 
-  <section id="skills">
-    <h2 class="cmd"><span class="p">$</span>cat skills.yml</h2>
-    <p class="sub"># grouped by domain · most-used highlighted</p>
+  <!-- ================= experience ================= -->
+  <section id="experience" class="block">
+    <div class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Nine years, five teams, one throughline: scale</h2>
+      <p class="lede">The highlights below are the short version — the full detail is in the <a href="Kinnari_Sharma_Resume.pdf" download>résumé</a>.</p>
+    </div>
 
-    <div class="skills-block">
-      <div class="file-head">~/kinnari/skills.yml</div>
-      <div class="skills-body">
-        <div class="skill-row">
-          <span class="key">backend:</span>
-          <div class="tags">
-            <span class="tag hot">Ruby on Rails</span>
-            <span class="tag">PHP</span>
-            <span class="tag">Postgres</span>
-            <span class="tag">Redis</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Elasticsearch</span>
-            <span class="tag">RESTful API design</span>
-            <span class="tag">Swagger / OpenAPI</span>
-          </div>
+    <div class="xp">
+      <article class="xp-item reveal">
+        <div class="xp-when"><span class="now">Dec 2025 — present</span></div>
+        <div class="xp-body">
+          <h3>Lead Backend Engineer · <span class="co">Davidhorn</span></h3>
+          <p class="role-sum">Investigative intelligence &amp; digital evidence management — international product company.</p>
+          <ul>
+            <li>Shape system architecture for <strong>Capture 2.0</strong>: live translation, transcription, recording, conferencing, and web-based evidence management in one platform.</li>
+            <li>Lead the <strong>monolith-to-microservices</strong> decomposition, including a standalone <strong>Keycloak SSO service</strong> for centralized authentication.</li>
+            <li>RESTified <strong>~100 legacy RPC endpoints</strong> and introduced OpenAPI documentation; containerized dev environments with Docker + Devcontainers.</li>
+          </ul>
         </div>
-        <div class="skill-row">
-          <span class="key">frontend:</span>
-          <div class="tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">React</span>
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-          </div>
+      </article>
+
+      <article class="xp-item reveal">
+        <div class="xp-when">Jan 2025 — Nov 2025</div>
+        <div class="xp-body">
+          <h3>Head of Technology · <span class="co">Naardic</span></h3>
+          <p class="role-sum">Technology strategy and engineering operations after Naardic's demerger into an independent company.</p>
+          <ul>
+            <li>Established <strong>IT infrastructure from scratch</strong> and mentored a 7-person team while staying hands-on in the codebase.</li>
+            <li>Integrated a new <strong>CMS with HubSpot</strong> and aligned technology roadmap with business goals through the transition.</li>
+          </ul>
         </div>
-        <div class="skill-row">
-          <span class="key">devops_infra:</span>
-          <div class="tags">
-            <span class="tag">AWS</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Devcontainers</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Keycloak (SSO)</span>
-            <span class="tag">multi-tenant SaaS</span>
-          </div>
+      </article>
+
+      <article class="xp-item reveal">
+        <div class="xp-when">Sep 2020 — Dec 2024</div>
+        <div class="xp-body">
+          <h3>Senior Software Engineer · <span class="co">Agilis AS</span></h3>
+          <p class="role-sum">Owned two client platforms end to end — see selected work below.</p>
+          <ul>
+            <li>Built <strong>Naardic</strong> from scratch and led it from conception to launch — 5,000+ users, 1M+ sessions.</li>
+            <li>Turned a single-client app into a <strong>multi-tenant SaaS</strong> for Brenden &amp; Co and cut its heaviest page's load time from minutes to under a second.</li>
+          </ul>
         </div>
-        <div class="skill-row">
-          <span class="key">tools_ways:</span>
-          <div class="tags">
-            <span class="tag hot">Claude Code (AI-assisted dev)</span>
-            <span class="tag">Agile</span>
-            <span class="tag">Jira</span>
-            <span class="tag">Bitbucket</span>
-            <span class="tag">Trello</span>
-            <span class="tag">HubSpot</span>
-          </div>
+      </article>
+
+      <article class="xp-item reveal">
+        <div class="xp-when">Oct 2018 — Sep 2020</div>
+        <div class="xp-body">
+          <h3>Full Stack Developer · <span class="co">Kreeti Technologies</span></h3>
+          <p class="role-sum">Rails across the full stack on client projects: Braingenie (edtech), Faburica (e-commerce), Smart Recruit (hiring platform).</p>
+          <ul>
+            <li>Shipped <strong>data-encryption compliance</strong> work, <strong>ImageMagick-based customization</strong>, and a <strong>high-traffic questionnaire platform</strong> with role-based access control.</li>
+          </ul>
         </div>
-        <div class="skill-row">
-          <span class="key">languages:</span>
-          <div class="tags">
-            <span class="tag">English (fluent)</span>
-            <span class="tag">Hindi (native)</span>
-            <span class="tag">Gujarati (fluent)</span>
-            <span class="tag">Bengali (fluent)</span>
-            <span class="tag">Norwegian (basic)</span>
-          </div>
+      </article>
+
+      <article class="xp-item reveal">
+        <div class="xp-when">Sep 2017 — Oct 2018</div>
+        <div class="xp-body">
+          <h3>Software Engineer · <span class="co">Onclave Systems</span></h3>
+          <p class="role-sum">Started in PHP web development — the fundamentals of backend engineering and web architecture.</p>
         </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= selected work ================= -->
+  <section id="work" class="block">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected Work</p>
+      <h2 class="section-title">Platforms I've built and scaled</h2>
+    </div>
+
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="work-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m13.5-6.5-2 2m-7 7-2 2m11 0-2-2m-7-7-2-2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5"/></svg>
+          <span class="where">Davidhorn · 2025—</span>
+        </div>
+        <h3>Capture 2.0</h3>
+        <p class="desc">
+          End-to-end investigative platform: live translation, transcription, recording, conferencing,
+          and integrated web-based evidence management. I shape its architecture and lead the migration
+          from a PHP monolith to microservices with centralized Keycloak SSO.
+        </p>
+        <p class="impact">~100 RPC endpoints → clean REST + OpenAPI</p>
+        <div class="stack"><span>PHP</span><span>Microservices</span><span>Keycloak</span><span>Docker</span><span>OpenAPI</span></div>
+      </article>
+
+      <article class="work-card reveal dl-1">
+        <div class="work-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 17.5 12 4l5.5 13.5M8.2 13h7.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke-linecap="round"/></svg>
+          <span class="where">Agilis / Naardic · 2020—2025</span>
+        </div>
+        <h3>Naardic Training Platform</h3>
+        <p class="desc">
+          Norway's online gym: live virtual training, workout tracking, payments, social features, and a
+          business-intelligence module. Founding engineer — architecture, first commit, launch, and scale.
+        </p>
+        <p class="impact">0 → 5,000+ users · 1M+ training sessions</p>
+        <div class="stack"><span>Ruby on Rails</span><span>Postgres</span><span>AWS</span><span>BI</span><span>SEO</span></div>
+      </article>
+
+      <article class="work-card reveal dl-1">
+        <div class="work-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/><circle cx="19" cy="18" r="2.2"/></svg>
+          <span class="where">Agilis · 2020—2024</span>
+        </div>
+        <h3>Brenden &amp; Co — Multi-tenant SaaS</h3>
+        <p class="desc">
+          Re-architected a fourth-generation scaffolding company's operations platform: overhauled its
+          heaviest page and converted the single-client app into a multi-tenant SaaS with strict data
+          isolation and self-serve onboarding.
+        </p>
+        <p class="impact">Page load: minutes → &lt;1 second</p>
+        <div class="stack"><span>Ruby on Rails</span><span>Postgres</span><span>AWS</span><span>Multi-tenancy</span></div>
+      </article>
+
+      <article class="work-card reveal dl-2">
+        <div class="work-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 10.5 10.5 13 8 15.5M13 15.5h3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="where">Kreeti · 2018—2020</span>
+        </div>
+        <h3>Smart Recruit &amp; Braingenie</h3>
+        <p class="desc">
+          A placement-drive platform engineered for high-traffic testing spikes with role-based access
+          control, and an edtech platform where I shipped engagement features and data-encryption
+          compliance for user privacy.
+        </p>
+        <p class="impact">Built for traffic spikes · RBAC from scratch</p>
+        <div class="stack"><span>Ruby on Rails</span><span>MySQL</span><span>Redis</span><span>Encryption</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= skills ================= -->
+  <section id="skills" class="block">
+    <div class="section-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">Tools I reach for</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Backend</h3>
+        <ul>
+          <li class="lead">Ruby on Rails</li><li>PHP</li><li>Postgres</li><li>Redis</li>
+          <li>MySQL</li><li>Elasticsearch</li><li>REST API design</li><li>Swagger / OpenAPI</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal dl-1">
+        <h3>DevOps &amp; Infrastructure</h3>
+        <ul>
+          <li>AWS</li><li>Docker</li><li>Devcontainers</li><li>CI/CD</li>
+          <li>Keycloak (SSO)</li><li>Multi-tenant SaaS</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal dl-2">
+        <h3>Frontend &amp; Ways of Working</h3>
+        <ul>
+          <li>JavaScript</li><li>React</li><li>HTML / CSS</li>
+          <li class="lead">Claude Code</li><li>Agile</li><li>Jira</li><li>Bitbucket</li><li>HubSpot</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="education">
-    <h2 class="cmd"><span class="p">$</span>cat education.log</h2>
-
-    <div class="edu-card">
-      <h3>B.Tech — Information Technology</h3>
-      <p>Academy of Technology, MAKAUT, Kolkata · 2013 — 2017 · <span class="gpa">GPA 9.14</span></p>
+  <!-- ================= contact ================= -->
+  <section id="contact" class="contact">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal dl-1">Let's build something <span class="grad">that lasts</span>.</h2>
+    <p class="reveal dl-2">
+      I'm always happy to talk backend architecture, scaling stories, or interesting roles.
+      The fastest way to reach me is email — I actually reply.
+    </p>
+    <div class="actions reveal dl-3">
+      <a class="btn" href="mailto:kasaksharma15@gmail.com">kasaksharma15@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/kinnari-sharma/" target="_blank" rel="noopener">Connect on LinkedIn</a>
     </div>
   </section>
 
-  <footer>
-    <p class="cta-line"><span class="p">$</span> echo "Let's talk" &amp;&amp; open <a href="mailto:kasaksharma15@gmail.com">mailto:kasaksharma15@gmail.com</a></p>
-    <div class="foot-meta">
-      <span>© 2026 Kinnari Sharma · exit 0</span>
-      <span>Pune, India · regular on-site in Oslo, Norway</span>
-    </div>
-  </footer>
+</main>
 
-</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="copy">© 2026 Kinnari Sharma · Pune, India · regular on-site in Oslo, Norway</span>
+    <div class="footer-right">
+      <span class="copy"><a href="Kinnari_Sharma_Resume.pdf" download>Résumé</a> · <a href="https://github.com/kasak-sh" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/kinnari-sharma/" target="_blank" rel="noopener">LinkedIn</a></span>
+      <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
