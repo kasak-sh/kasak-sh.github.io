@@ -29,7 +29,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Academy of Technology, MAKAUT" },
   "knowsLanguage": ["English", "Hindi", "Gujarati", "Bengali", "Norwegian"],
-  "knowsAbout": ["Backend engineering", "Python", "TypeScript", "Ruby on Rails", "PostgreSQL", "Microservices", "Idempotency", "Transactional outbox"],
+  "knowsAbout": ["Backend engineering", "Python", "TypeScript", "Ruby on Rails", "PostgreSQL", "Microservices", "OpenTelemetry", "Idempotency", "Transactional outbox"],
   "sameAs": ["https://github.com/kasak-sh", "https://www.linkedin.com/in/kinnari-sharma/"]
 }
 </script>
@@ -523,6 +523,7 @@
             <ul>
               <li>Architecting Capture 2.0 at Davidhorn</li>
               <li>Splitting a PHP monolith into microservices, with sign-in moved to a Keycloak SSO service</li>
+              <li>Adding OpenTelemetry logs and metrics to the monolith and the FastAPI service</li>
               <li>Building subscription billing and device controls for TheoMath</li>
               <li>Writing benchmark tasks for AI coding agents</li>
               <li>Presenting at client events in Oslo and Manchester</li>
@@ -549,6 +550,7 @@
               <li>Lead the decomposition of a large <strong>PHP monolith into microservices</strong>, including authentication extracted into a standalone <strong>SSO service on Keycloak</strong>.</li>
               <li>Turned <strong>about 100 legacy RPC-style endpoints</strong> into consistent, resource-oriented REST services and introduced Swagger/OpenAPI documentation for internal and external consumers.</li>
               <li>Containerized development environments with Docker and Devcontainers, which standardized local setup and shortened onboarding.</li>
+              <li>Integrated <strong>OpenTelemetry</strong> logs and metrics across the PHP monolith and the FastAPI service, with Grafana as the backend: set up a local OpenTelemetry Collector, configured nginx, and wrote the Python code that reads request headers and emits logs. Metrics that could not be captured in the application are collected through infrastructure changes.</li>
               <li>Brought Claude Code into daily use for refactoring, code review and the migration itself.</li>
               <li>Represent the company at seminars and client events in Oslo and Manchester, with product demonstrations and solution presentations.</li>
             </ul>
@@ -773,7 +775,7 @@ totals  provider   ledger  difference
           <div><dt>Languages and frameworks</dt><dd><b>Python</b> (FastAPI), <b>TypeScript</b> (Bun), <b>Ruby on Rails</b>, PHP, JavaScript, React</dd></div>
           <div><dt>Data</dt><dd>Postgres, MongoDB, MySQL, SQLite, Redis, Elasticsearch</dd></div>
           <div><dt>APIs and architecture</dt><dd>REST API design, Swagger/OpenAPI, microservices, multi-tenant SaaS, idempotency and at-least-once delivery, single sign-on with Keycloak</dd></div>
-          <div><dt>Infrastructure</dt><dd>AWS, Docker, Devcontainers, CI/CD, GitHub Actions, Bitbucket Pipelines</dd></div>
+          <div><dt>Infrastructure</dt><dd>AWS, Docker, Devcontainers, CI/CD, GitHub Actions, Bitbucket Pipelines, OpenTelemetry (logs and metrics), Grafana</dd></div>
           <div><dt>AI engineering</dt><dd>Claude Code, benchmark and RL-environment task design, hidden test suites, mutation testing, model probing and failure analysis</dd></div>
           <div><dt>Ways of working</dt><dd>Agile, technical leadership and mentoring, Jira, GitHub, Bitbucket, Trello, HubSpot</dd></div>
         </dl>
