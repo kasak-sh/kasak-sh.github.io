@@ -336,6 +336,92 @@
     .repo.flagship { grid-template-columns: minmax(0, 1fr); }
   }
 
+  /* ================= try-it demos ================= */
+  .tryit { display: none; margin-top: clamp(2.2rem, 5vw, 3rem); }
+  .js .tryit { display: block; }
+  .tryit > h3 { font-size: 1.2rem; }
+  .tryit-note { margin-top: 0.5rem; color: var(--muted); font-size: 0.93rem; max-width: 70ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .tabs [role="tab"] {
+    font: 600 0.9rem var(--body); color: var(--muted); background: transparent; cursor: pointer;
+    border: 1px solid var(--border-soft); border-radius: 999px; padding: 0.4rem 0.95rem;
+    transition: color 0.15s ease-out, border-color 0.15s ease-out, background 0.15s ease-out;
+  }
+  .tabs [role="tab"]:hover { color: var(--bright); border-color: var(--border); }
+  .tabs [role="tab"][aria-selected="true"] { color: var(--accent); border-color: rgba(52, 211, 153, 0.4); background: var(--accent-dim); }
+  .panel { margin-top: 0.9rem; background: var(--card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 1.4rem 1.5rem 1.5rem; }
+  .panel .how { font-size: 0.95rem; max-width: 74ch; }
+  .panel h4 { font-family: var(--body); font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 0.6rem; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.8rem; margin-top: 1.2rem; }
+  .demo-grid > *, .files > * { min-width: 0; }
+
+  .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 1rem; }
+  button.btn { border: 1px solid transparent; cursor: pointer; }
+  button.btn.ghost { border-color: var(--border); }
+  button.btn:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
+  .btn.small { font-size: 0.86rem; padding: 0.42rem 0.95rem; }
+
+  .kv dt { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .kv dd code { font-family: var(--mono); font-size: 0.8rem; color: var(--bright); overflow-wrap: anywhere; }
+  .field { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.8rem; font-size: 0.92rem; }
+  .field input, .file textarea {
+    font-family: var(--mono); color: var(--bright); background: rgba(4, 5, 7, 0.6);
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .field input { width: 7rem; font-size: 0.9rem; padding: 0.35rem 0.6rem; }
+  .check { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 0.6rem; font-size: 0.92rem; cursor: pointer; }
+  .check input { margin-top: 0.35rem; accent-color: var(--accent); }
+  .buttons .check { margin-top: 0; }
+  .counter { margin-top: 1rem; font-size: 0.95rem; }
+  .counter strong { font-family: var(--display); font-size: 1.25rem; color: var(--accent); margin-left: 0.3rem; }
+  .counter strong.bad { color: #F0A8A8; }
+
+  .log, .consumer { list-style: none; }
+  .log { display: grid; gap: 0.55rem; align-content: start; max-height: 20rem; overflow-y: auto; }
+  .log:empty::before { content: "Responses will appear here, newest first."; color: var(--muted); font-size: 0.9rem; }
+  .log li { border-left: 2px solid var(--border); padding: 0.1rem 0 0.1rem 0.75rem; font-size: 0.89rem; line-height: 1.5; }
+  .log .req { display: block; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+  .log .res { display: block; }
+  .log li.s2 { border-left-color: var(--accent); }
+  .log li.s2 .res { color: var(--bright); }
+  .log li.replayed { border-left-color: var(--accent-2); }
+  .log li.s4, .log li.s5 { border-left-color: #F0A8A8; }
+
+  .files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .file { display: grid; gap: 0.35rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .file textarea { font-size: 0.8rem; line-height: 1.6; padding: 0.7rem 0.8rem; border-radius: 10px; width: 100%; resize: vertical; white-space: pre; overflow-x: auto; }
+  .exit { margin-left: auto; font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.7rem; }
+  .exit.e0 { color: var(--accent); border-color: rgba(52, 211, 153, 0.4); }
+  .exit.e1 { color: #F0C08A; border-color: rgba(240, 192, 138, 0.4); }
+  .exit.e2 { color: #F0A8A8; border-color: rgba(240, 168, 168, 0.4); }
+  #rec-output { min-height: 8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .lanes { display: grid; gap: 0.6rem; }
+  .lane { display: grid; grid-template-columns: 4.4rem repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .lane-name { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); align-self: center; }
+  .ev { display: grid; gap: 0.05rem; border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.35rem 0.5rem; transition: border-color 0.15s ease-out, background 0.15s ease-out; }
+  .ev b { font-size: 0.84rem; font-weight: 600; color: var(--bright); }
+  .ev small { font-size: 0.7rem; line-height: 1.3; color: var(--muted); }
+  .ev.processing { border-color: rgba(34, 211, 238, 0.5); background: rgba(34, 211, 238, 0.07); }
+  .ev.failed { border-color: rgba(240, 192, 138, 0.5); background: rgba(240, 192, 138, 0.06); }
+  .ev.delivered { border-color: rgba(52, 211, 153, 0.45); background: var(--accent-dim); }
+  .ev.delivered small { color: var(--accent); }
+  .last { margin-top: 0.8rem; min-height: 2.6em; font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; color: var(--muted); }
+  .consumer { display: grid; gap: 0.25rem; counter-reset: seen; font-size: 0.88rem; max-height: 15.5rem; overflow-y: auto; }
+  .consumer:empty::before { content: "Nothing yet. Press Run or Step."; color: var(--muted); }
+  .consumer li { counter-increment: seen; display: flex; align-items: baseline; gap: 0.6rem; }
+  .consumer li::before { content: counter(seen); min-width: 1.2rem; text-align: right; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .consumer li small { font-size: 0.72rem; color: #F0C08A; border: 1px solid rgba(240, 192, 138, 0.4); border-radius: 999px; padding: 0 0.45rem; }
+  .status { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-top: 1.1rem; }
+  .status span { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0.15rem 0.65rem; }
+  .status .good { color: var(--accent); border-color: rgba(52, 211, 153, 0.4); }
+  .status .bad { color: #F0A8A8; border-color: rgba(240, 168, 168, 0.4); }
+  @media (max-width: 720px) {
+    .demo-grid, .files { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: 1.1rem 1rem 1.2rem; }
+    .exit { margin-left: 0; }
+  }
+
   /* ================= selected work ================= */
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
   .work-card {
@@ -390,7 +476,7 @@
 
   @media print {
     :root { --bg: #fff; --bg-raise: #fff; --text: #222; --bright: #000; --muted: #555; --accent: #0a6b4a; --accent-2: #0a6b4a; --card: transparent; --border: #bbb; --border-soft: #ddd; }
-    .aurora, .site-header, .rail, .socials, .skip { display: none; }
+    .aurora, .site-header, .rail, .socials, .skip, .tryit { display: none !important; }
     .layout { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-top: 0; }
     .js .reveal { opacity: 1; transform: none; }
@@ -551,7 +637,7 @@
               <li>Turned <strong>about 100 legacy RPC-style endpoints</strong> into consistent, resource-oriented REST services and introduced Swagger/OpenAPI documentation for internal and external consumers.</li>
               <li>Containerized development environments with Docker and Devcontainers, which standardized local setup and shortened onboarding.</li>
               <li>Integrated <strong>OpenTelemetry</strong> logs and metrics across the PHP monolith and the FastAPI service, with Grafana as the backend: set up a local OpenTelemetry Collector, configured nginx, and wrote the Python code that reads request headers and emits logs. Metrics that could not be captured in the application are collected through infrastructure changes.</li>
-              <li>Brought Claude Code into daily use for refactoring, code review and the migration itself.</li>
+              <li>Brought Claude Code into daily use, with Codex alongside it, for refactoring, code review and the migration itself.</li>
               <li>Represent the company at seminars and client events in Oslo and Manchester, with product demonstrations and solution presentations.</li>
             </ul>
           </article>
@@ -574,6 +660,8 @@
             <ul class="points">
               <li><strong>Subscription billing</strong> on RevenueCat: a webhook endpoint that stores each event once and skips duplicates, and moves subscriptions through purchase, renewal, cancellation, billing issues and expiry with a grace period.</li>
               <li>Screen Time grants across several devices per family, with per-device delivery and guarded atomic updates.</li>
+              <li>Built <strong>Theonimo's own admin panel</strong> to replace Forest Admin (Node.js, Express, MongoDB): its own sign-in with roles, every collection browsable, searchable, editable and exportable, an audit log of every change with the value before and after, and a question import with a dry run.</li>
+              <li>Added a <strong>Growth page and an investor view</strong> to the panel: MRR, ARR, churn, revenue per paying user and lifetime value worked out from stored RevenueCat events, forecast charts with their assumptions stated, and a presentation screen with no personal data that prints to PDF.</li>
               <li>CI with pytest and ruff, and UAT deploys on merge with a smoke test, health check and rollback.</li>
             </ul>
           </article>
@@ -708,6 +796,72 @@ totals  provider   ledger  difference
           <a href="https://github.com/kasak-sh/logsift" target="_blank" rel="noopener">logsift</a>, a dependency-free CLI that turns nginx and Apache access logs into an incident triage report, and
           <a href="https://github.com/kasak-sh/accountscope" target="_blank" rel="noopener">accountscope</a>, which inventories every organisation holding an account for you from a mailbox export, without touching the network.
         </p>
+        <div class="tryit" id="try-it">
+          <h3>Try them here</h3>
+          <p class="tryit-note">Three small models of the same rules, running in your browser. They are written in JavaScript for this page; the libraries themselves are Ruby and Python, and their own test suites are in the repositories above.</p>
+
+          <div class="tabs" role="tablist" aria-label="Demos">
+            <button type="button" role="tab" id="tab-idem" aria-controls="panel-idem" aria-selected="true">Idempotency key</button>
+            <button type="button" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="false" tabindex="-1">Payout reconciler</button>
+            <button type="button" role="tab" id="tab-box" aria-controls="panel-box" aria-selected="false" tabindex="-1">Outbox</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-idem" aria-labelledby="tab-idem">
+            <p class="how">A payment endpoint behind the middleware. Send the same payment twice and watch the counter: the retry gets the first response back and the card is not charged again. Then untick the header and try the same thing.</p>
+            <div class="demo-grid">
+              <div>
+                <dl class="kv"><dt>Idempotency-Key</dt><dd><code id="idem-key"></code></dd></dl>
+                <label class="field">Amount <input id="idem-amount" type="number" value="100" min="1" inputmode="numeric"></label>
+                <label class="check"><input id="idem-use-key" type="checkbox" checked> Send the Idempotency-Key header</label>
+                <label class="check"><input id="idem-down" type="checkbox"> Payment provider is down (the app answers 503)</label>
+                <div class="buttons">
+                  <button type="button" class="btn small" id="idem-send">Send payment</button>
+                  <button type="button" class="btn small ghost" id="idem-double">Send twice at once</button>
+                  <button type="button" class="btn small ghost" id="idem-reset">New key</button>
+                </div>
+                <p class="counter">Card charged <strong id="idem-charges">0 times</strong></p>
+              </div>
+              <ol class="log" id="idem-log" aria-live="polite" aria-label="Responses, newest first"></ol>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-rec" aria-labelledby="tab-rec" hidden>
+            <p class="how">Two small files you can edit. Change an amount, delete a row or break a line, then reconcile. The report and the exit code follow the command-line tool's rules, and amounts are never floats.</p>
+            <div class="files">
+              <label class="file">payout.csv <textarea id="rec-payout" spellcheck="false" rows="9"></textarea></label>
+              <label class="file">ledger.csv <textarea id="rec-ledger" spellcheck="false" rows="9"></textarea></label>
+            </div>
+            <div class="buttons">
+              <button type="button" class="btn small" id="rec-run">Reconcile</button>
+              <button type="button" class="btn small ghost" id="rec-reset">Reset files</button>
+              <span class="exit" id="rec-exit"></span>
+            </div>
+            <pre class="term" id="rec-output" aria-live="polite" aria-label="Report"></pre>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-box" aria-labelledby="tab-box" hidden>
+            <p class="how">Three orders, each with three events that must arrive in sequence, and two relays competing to publish them. Make the broker flaky or crash a relay mid-publish: an event may arrive twice, but never out of order and never lost.</p>
+            <div class="buttons">
+              <button type="button" class="btn small" id="box-run">Run</button>
+              <button type="button" class="btn small ghost" id="box-step">Step</button>
+              <button type="button" class="btn small ghost" id="box-kill">Crash a relay mid-publish</button>
+              <button type="button" class="btn small ghost" id="box-reset">New run</button>
+              <label class="check"><input id="box-flaky" type="checkbox"> Flaky broker (40% of publishes fail)</label>
+            </div>
+            <div class="demo-grid">
+              <div>
+                <h4>Outbox table</h4>
+                <div id="box-lanes" class="lanes"></div>
+                <p id="box-log" class="last" aria-live="polite"></p>
+              </div>
+              <div>
+                <h4>What the consumer received</h4>
+                <ol id="box-consumer" class="consumer"></ol>
+              </div>
+            </div>
+            <p id="box-status" class="status"></p>
+          </div>
+        </div>
       </section>
 
       <!-- ================= selected work ================= -->
@@ -745,9 +899,9 @@ totals  provider   ledger  difference
           <article class="work-card">
             <span class="where">Theonimo, 2025 to today</span>
             <h3>TheoMath</h3>
-            <p class="desc">A math-learning app for children with parent controls and paid subscriptions. I build the backend: subscription billing with duplicate-safe webhooks, promo codes, Screen Time grants across devices, and server-side scoring for the games.</p>
+            <p class="desc">A math-learning app for children with parent controls and paid subscriptions. I build the backend and the admin panel: subscription billing with duplicate-safe webhooks, promo codes, Screen Time grants across devices, and server-side scoring for the games.</p>
             <p class="impact">Billing events applied once, however often they are redelivered</p>
-            <ul class="chips"><li>Python</li><li>FastAPI</li><li>MongoDB</li><li>AWS</li><li>RevenueCat</li></ul>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>MongoDB</li><li>AWS</li><li>RevenueCat</li><li>Node.js</li></ul>
           </article>
 
           <article class="work-card">
@@ -778,7 +932,7 @@ totals  provider   ledger  difference
           <div><dt>Data</dt><dd>Postgres, MongoDB, MySQL, SQLite, Redis, Elasticsearch</dd></div>
           <div><dt>APIs and architecture</dt><dd>REST API design, Swagger/OpenAPI, microservices, multi-tenant SaaS, idempotency and at-least-once delivery, single sign-on with Keycloak</dd></div>
           <div><dt>Infrastructure</dt><dd>AWS, Docker, Devcontainers, CI/CD, GitHub Actions, Bitbucket Pipelines, OpenTelemetry (logs and metrics), Grafana</dd></div>
-          <div><dt>AI engineering</dt><dd>Claude Code, benchmark and RL-environment task design, hidden test suites, mutation testing, model probing and failure analysis</dd></div>
+          <div><dt>AI engineering</dt><dd>Claude Code, Codex, benchmark and RL-environment task design, hidden test suites, mutation testing, model probing and failure analysis</dd></div>
           <div><dt>Ways of working</dt><dd>Agile, technical leadership and mentoring, Jira, GitHub, Bitbucket, Trello, HubSpot</dd></div>
         </dl>
       </section>
@@ -887,6 +1041,8 @@ totals  provider   ledger  difference
     sections.forEach((section) => section.classList.add('in'));
   }
 </script>
+
+<script src="demos.js" defer></script>
 
 </body>
 </html>
